@@ -24,3 +24,8 @@ Advanced SWE tooling on main. Human publication review required. Sequential mile
 - M05 -> in_progress; evidence=none; commit=pending
 - M05 -> implemented; evidence=none; commit=pending
 - M05 -> validated; evidence=python -m pytest -q tests/test_trace.py passed; commit=pending
+- M05 -> committed; evidence=none; commit=67bc7cbb302039de5095f7a8cfe533e387e03c6d
+- M05 -> verified; evidence=python -m pytest -q tests/test_trace.py passed and diff checked; commit=67bc7cbb302039de5095f7a8cfe533e387e03c6d
+- M09 -> in_progress; evidence=none; commit=pending
+- M09 -> implemented; evidence=none; commit=pending
+- M09 -> validated; evidence=python -m pytest -q tests/test_search.py passed; commit=pending

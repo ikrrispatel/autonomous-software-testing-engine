@@ -11,11 +11,11 @@ project's actual scope; do not create work to fill a contribution target.
 | M02 | Static model and input domains | yes | M01 | pytest tests/test_model.py covers signatures, nested control flow, rejection | python -m pytest -q tests/test_model.py passed and diff checked | `f80bc1ec0118c7f07c191cd9167460c22ed62b3a` | verified |  |
 | M03 | Typed random and partition baselines | yes | M02 | pytest tests/test_inputs.py checks bounds, combinations and seeds | python -m pytest -q tests/test_inputs.py passed and diff checked | `8efee92a9f27f24e76ff1f218937452ec2e8a19e` | verified |  |
 | M04 | Bounded predicate search | yes | M03 | pytest tests/test_constraints.py exercises sat, unsat, unknown and limits | python -m pytest -q tests/test_constraints.py passed and diff checked | `aedd3f1b2bc509d5c28bad4601b1ffc30020b784` | verified |  |
-| M05 | Statement and branch instrumentation | yes | M04 | pytest tests/test_trace.py checks exact outcomes including loops | python -m pytest -q tests/test_trace.py passed |  | validated |  |
+| M05 | Statement and branch instrumentation | yes | M04 | pytest tests/test_trace.py checks exact outcomes including loops | python -m pytest -q tests/test_trace.py passed and diff checked | `67bc7cbb302039de5095f7a8cfe533e387e03c6d` | verified |  |
 | M06 | Persistence and migrations | no | | No database or schema migration | | | not_applicable | |
 | M07 | API contracts and schemas | no | | No network API, CLI schema exercised in integration | | | not_applicable | |
 | M08 | External integrations | no | | No external runtime service | | | not_applicable | |
-| M09 | Coverage feedback and scheduling | yes | M05 | pytest tests/test_search.py checks novelty, fair caps and duplicate avoidance | pytest tests/test_search.py checks novelty, fair caps and duplicate avoidance |  | planned |  |
+| M09 | Coverage feedback and scheduling | yes | M05 | pytest tests/test_search.py checks novelty, fair caps and duplicate avoidance | python -m pytest -q tests/test_search.py passed |  | validated |  |
 | M10 | Worker isolation and resource controls | yes | M09 | pytest tests/test_worker.py checks cancellation, timeout and limits | pytest tests/test_worker.py checks cancellation, timeout and limits |  | planned |  |
 | M11 | Controlled corpus and oracle tests | yes | M10 | pytest tests/test_cases.py checks independent specifications and negative controls | pytest tests/test_cases.py checks independent specifications and negative controls |  | planned |  |
 | M13 | Property and metamorphic contracts | yes | M11 | pytest tests/test_contract.py checks invariants and false positives | pytest tests/test_contract.py checks invariants and false positives |  | planned |  |
