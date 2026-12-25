@@ -16,8 +16,8 @@ project's actual scope; do not create work to fill a contribution target.
 | M07 | API contracts and schemas | no | | No network API, CLI schema exercised in integration | | | not_applicable | |
 | M08 | External integrations | no | | No external runtime service | | | not_applicable | |
 | M09 | Coverage feedback and scheduling | yes | M05 | pytest tests/test_search.py checks novelty, fair caps and duplicate avoidance | python -m pytest -q tests/test_search.py passed and diff checked | `9897dde21cbbf2d904f783a30fb5adb0abe7d77c` | verified |  |
-| M10 | Worker isolation and resource controls | yes | M09 | pytest tests/test_worker.py checks cancellation, timeout and limits | python -m pytest -q tests/test_worker.py passed |  | validated |  |
-| M11 | Controlled corpus and oracle tests | yes | M10 | pytest tests/test_cases.py checks independent specifications and negative controls | pytest tests/test_cases.py checks independent specifications and negative controls |  | planned |  |
+| M10 | Worker isolation and resource controls | yes | M09 | pytest tests/test_worker.py checks cancellation, timeout and limits | python -m pytest -q tests/test_worker.py passed and diff checked | `22b40cd8e5e081802fc38af96671b7be97c64db3` | verified |  |
+| M11 | Controlled corpus and oracle tests | yes | M10 | pytest tests/test_cases.py checks independent specifications and negative controls | python -m pytest -q tests/test_cases.py passed |  | validated |  |
 | M13 | Property and metamorphic contracts | yes | M11 | pytest tests/test_contract.py checks invariants and false positives | pytest tests/test_contract.py checks invariants and false positives |  | planned |  |
 | M14 | Failure grouping, replay and shrinking | yes | M13 | pytest tests/test_shrink.py proves predicate preservation and budget | pytest tests/test_shrink.py proves predicate preservation and budget |  | planned |  |
 | M23 | Single-site mutation operators | yes | M14 | pytest tests/test_mutants.py proves independent transformations | pytest tests/test_mutants.py proves independent transformations |  | planned |  |

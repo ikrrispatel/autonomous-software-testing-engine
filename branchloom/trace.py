@@ -61,6 +61,7 @@ class Probe:
                 abs=abs,
                 range=range,
                 ValueError=ValueError,
+                ZeroDivisionError=ZeroDivisionError,
                 sorted=sorted,
                 min=min,
                 max=max,
