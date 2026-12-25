@@ -103,3 +103,8 @@ Next action after technical validation is mandatory human review. No remote publ
 Local checks passed with uv sync --locked --no-build, ruff check ., ruff format --check ., mypy branchloom, coverage run --branch --source=branchloom -m pytest, coverage report, pip-audit on the complete uv export, trivy fs --scanners vuln,secret,misconfig, gitleaks git --log-opts=--all, semgrep scan --config semgrep.yml, and AgentShield. See reports/readiness.md.
 - M22 -> implemented; evidence=none; commit=pending
 - M22 -> validated; evidence=python ../../scripts/validate_quality_manifest.py . --stage portfolio && python -m pytest -q && python summarize.py | cmp - reports/results.md passed; commit=pending
+- M22 -> committed; evidence=none; commit=89ac7ed73a1c11f963365a62103644d865c587a1
+- M22 -> verified; evidence=python ../../scripts/validate_quality_manifest.py . --stage portfolio && python -m pytest -q && python summarize.py | cmp - reports/results.md passed and diff checked; commit=89ac7ed73a1c11f963365a62103644d865c587a1
+
+## Local portfolio handoff
+All 20 applicable milestones verified through 120 original events. The first ledger check found shell pipelines rendered as extra Markdown columns. Encoded the separators using the original evidence and commit hashes without changing events. The strict project_quality_gate.sh --stage portfolio then passed with 53 tests and all configured scans. The same command with --stage publication passed technical checks and stopped on the portfolio-stage manifest and missing human approval record. Phase is owner review. Preserve this candidate, collect the implementation and results decision, then rerun the exact publication checks before creating a public remote.
