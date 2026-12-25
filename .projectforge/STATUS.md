@@ -81,3 +81,6 @@ Advanced SWE tooling on main. Human publication review required. Sequential mile
 - M16 -> validated; evidence=python -m pytest -q && python summarize.py | cmp - reports/results.md passed; commit=pending
 - M16 -> committed; evidence=none; commit=3ff628c8499e3d1af8a2dc90460151ec3382fd15
 - M16 -> verified; evidence=python -m pytest -q && python summarize.py | cmp - reports/results.md passed and diff checked; commit=3ff628c8499e3d1af8a2dc90460151ec3382fd15
+- M20 -> in_progress; evidence=none; commit=pending
+- M20 -> implemented; evidence=none; commit=pending
+- M20 -> validated; evidence=uv sync --locked --no-build && ruff format --check . && ruff check . && mypy branchloom && coverage run --branch --source=branchloom -m pytest -q && coverage report && python summarize.py | diff - reports/results.md passed; commit=pending

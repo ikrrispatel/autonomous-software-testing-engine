@@ -1,0 +1,24 @@
+rules:
+  - id: no-dynamic-evaluation
+    languages: [python]
+    severity: ERROR
+    message: Do not evaluate external strings.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: pickle.loads(...)
+  - id: no-shell-worker
+    languages: [python]
+    severity: ERROR
+    message: Workers must use direct argv.
+    pattern-either:
+      - pattern: subprocess.Popen(..., shell=True, ...)
+      - pattern: os.system(...)
+  - id: no-worker-network
+    languages: [python]
+    severity: ERROR
+    message: Network clients are outside the local fixture contract.
+    pattern-either:
+      - pattern: socket.socket(...)
+      - pattern: requests.$METHOD(...)
+      - pattern: urllib.request.urlopen(...)
