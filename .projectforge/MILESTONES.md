@@ -23,8 +23,8 @@ project's actual scope; do not create work to fill a contribution target.
 | M23 | Single-site mutation operators | yes | M14 | pytest tests/test_mutants.py proves independent transformations | python -m pytest -q tests/test_mutants.py passed and diff checked | `64372c46e00e52751a2fe304228ef796f8ad655c` | verified |  |
 | M24 | Mutation evaluation | yes | M23 | pytest tests/test_score.py checks exclusive statuses and denominators | python -m pytest -q tests/test_score.py passed and diff checked | `9f19a8e8954ccf68ed38cc9535e7f6a269a5a617` | verified |  |
 | M25 | Regression, prioritization and reduction | yes | M24 | pytest tests/test_order.py checks changed behavior, order and set preservation | python -m pytest -q tests/test_order.py passed and diff checked | `5da55569669f18432c4a779386a55866036672af` | verified |  |
-| M12 | CLI and integration | yes | M25 | pytest tests/test_cli.py exercises JSON, replay and CI failure output | python -m pytest -q tests/test_cli.py passed |  | validated |  |
-| M15 | Profile and optimize hot path | yes | M12 | Paired before and after on identical cases with behavior equality | Paired before and after on identical cases with behavior equality |  | planned |  |
+| M12 | CLI and integration | yes | M25 | pytest tests/test_cli.py exercises JSON, replay and CI failure output | python -m pytest -q tests/test_cli.py passed and diff checked | `5e5e4ea42bfe5c8d644b35bacc672242d29b7f54` | verified |  |
+| M15 | Profile and optimize hot path | yes | M12 | Paired before and after on identical cases with behavior equality | python -m pytest -q tests/test_mutants.py tests/test_profile.py passed |  | validated |  |
 | M16 | Predefined comparative experiments | yes | M15 | Paired count and timed trials, mutation, prioritization and replay evidence | Paired count and timed trials, mutation, prioritization and replay evidence |  | planned |  |
 | M17 | Frontend functionality | no | | CLI and machine reports sufficient | | | not_applicable | |
 | M18 | Accessibility and browser validation | no | | No browser surface | | | not_applicable | |
