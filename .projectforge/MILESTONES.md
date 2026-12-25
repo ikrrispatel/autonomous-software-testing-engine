@@ -7,8 +7,8 @@ project's actual scope; do not create work to fill a contribution target.
 
 | ID | Milestone | Applicable | Dependencies | Applicability rationale | Validation command/evidence | Commit | Status | Commit rationale |
 |---|---|---|---|---|---|---|---|---|
-| M01 | Architecture, references and dependency preflight | yes |  | 15 pinned sources, audited locked graph and frozen experiment design | uv lock --check --offline && test "$(grep -c github.com references/REFERENCE_ANALYSIS.md)" = 15 passed |  | validated |  |
-| M02 | Static model and input domains | yes | M01 | pytest tests/test_model.py covers signatures, nested control flow, rejection | pytest tests/test_model.py covers signatures, nested control flow, rejection |  | planned |  |
+| M01 | Architecture, references and dependency preflight | yes |  | 15 pinned sources, audited locked graph and frozen experiment design | uv lock --check --offline && test "$(grep -c github.com references/REFERENCE_ANALYSIS.md)" = 15 passed and diff checked | `704ce691c45efd89d58f6dc6a681937b2a9cfc98` | verified |  |
+| M02 | Static model and input domains | yes | M01 | pytest tests/test_model.py covers signatures, nested control flow, rejection | python -m pytest -q tests/test_model.py passed |  | validated |  |
 | M03 | Typed random and partition baselines | yes | M02 | pytest tests/test_inputs.py checks bounds, combinations and seeds | pytest tests/test_inputs.py checks bounds, combinations and seeds |  | planned |  |
 | M04 | Bounded predicate search | yes | M03 | pytest tests/test_constraints.py exercises sat, unsat, unknown and limits | pytest tests/test_constraints.py exercises sat, unsat, unknown and limits |  | planned |  |
 | M05 | Statement and branch instrumentation | yes | M04 | pytest tests/test_trace.py checks exact outcomes including loops | pytest tests/test_trace.py checks exact outcomes including loops |  | planned |  |

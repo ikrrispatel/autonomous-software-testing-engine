@@ -4,3 +4,8 @@ Advanced SWE tooling on main. Human publication review required. Sequential mile
 ## Milestone checkpoints
 - M01 -> implemented; evidence=none; commit=pending
 - M01 -> validated; evidence=uv lock --check --offline && test "$(grep -c github.com references/REFERENCE_ANALYSIS.md)" = 15 passed; commit=pending
+- M01 -> committed; evidence=none; commit=704ce691c45efd89d58f6dc6a681937b2a9cfc98
+- M01 -> verified; evidence=uv lock --check --offline && test "$(grep -c github.com references/REFERENCE_ANALYSIS.md)" = 15 passed and diff checked; commit=704ce691c45efd89d58f6dc6a681937b2a9cfc98
+- M02 -> in_progress; evidence=none; commit=pending
+- M02 -> implemented; evidence=none; commit=pending
+- M02 -> validated; evidence=python -m pytest -q tests/test_model.py passed; commit=pending
