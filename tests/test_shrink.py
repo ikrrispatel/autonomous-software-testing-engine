@@ -1,4 +1,4 @@
-from branchloom.shrink import shrink, group
+from branchloom.shrink import group, shrink
 
 
 def test_shrink():
@@ -8,7 +8,7 @@ def test_shrink():
         ([[2, 7], [4]], lambda x: any(7 in y for y in x), [[7]]),
         (12, lambda x: x >= 3, 3),
     ]:
-        result = shrink([x], lambda a: "fault" if p(a[0]) else "different")
+        result = shrink([x], lambda a, p=p: "fault" if p(a[0]) else "different")
         assert result["minimal"] == [expected] and result["calls"] <= 128
 
 

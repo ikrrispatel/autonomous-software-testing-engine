@@ -1,8 +1,8 @@
 """Original, finite educational programs. The generator receives only a Probe."""
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 from hashlib import sha256
 
 

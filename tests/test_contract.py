@@ -1,5 +1,5 @@
-from branchloom.contract import check, relations
 from branchloom.cases import CASES
+from branchloom.contract import check, relations
 from branchloom.trace import Probe
 
 

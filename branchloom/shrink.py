@@ -17,7 +17,10 @@ def reductions(v):
         n = len(v)
         while n:
             for i in range(0, len(v), n):
-                yield v[:i] + v[i + n :]
+                if isinstance(v, str):
+                    yield v[:i] + v[i + n :]
+                else:
+                    yield v[:i] + v[i + n :]
             n //= 2
         if isinstance(v, list):
             for i, item in enumerate(v):
@@ -50,11 +53,11 @@ def shrink(args, predicate, limit=128):
             break
         else:
             break
-    return dict(
-        original=args,
-        minimal=current,
-        signature=key,
-        calls=calls,
-        before=size(args),
-        after=size(current),
-    )
+    return {
+        "original": args,
+        "minimal": current,
+        "signature": key,
+        "calls": calls,
+        "before": size(args),
+        "after": size(current),
+    }

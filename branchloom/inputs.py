@@ -1,5 +1,6 @@
 import itertools
 from random import Random
+
 from .model import Model
 
 ALPHABET = "0123456789+-: ab"
@@ -19,7 +20,11 @@ def valid(m: Model, args: list) -> bool:
             and all(type(x) is int and -8 <= x <= 8 for x in v)
         )
 
-    return len(args) == len(m.kinds) and all(ok(k, v) for k, v in zip(m.kinds, args))
+    return (
+        type(args) is list
+        and len(args) == len(m.kinds)
+        and all(ok(k, v) for k, v in zip(m.kinds, args))
+    )
 
 
 def draw(m: Model, r: Random, small=False) -> list:
@@ -51,7 +56,7 @@ def boundaries(m: Model) -> list[list]:
         for s in m.constants
         if type(s) is str and len(s) <= 12 and set(s) <= set(ALPHABET)
     ]
-    pools = {
+    pools: dict[str, list] = {
         "bool": [False, True],
         "int": list(dict.fromkeys(ints))[:32],
         "str": list(dict.fromkeys(strings))[:32],

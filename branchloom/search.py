@@ -1,6 +1,8 @@
-import random, time
-from .inputs import ALPHABET, boundaries, draw
+import random
+import time
+
 from .constraints import solve
+from .inputs import ALPHABET, boundaries, draw
 
 MODES = ("random", "boundary", "property", "feedback", "constraint", "combined")
 
@@ -51,13 +53,15 @@ def search(probe, mode, seed, count, seconds=None):
     if mode in ("constraint", "combined"):
         for c in m.conditions:
             for want in (True, False):
-                status, a = solve(m, c["predicate"], want, deadline=end)
+                status, witness = solve(m, c["predicate"], want, deadline=end)
                 if status == "sat":
-                    queue.append(a)
+                    queue.append(witness)
     if mode in ("boundary", "combined"):
         queue.extend(boundaries(m))
     todo = iter(queue)
     seen: set[str] = set()
+    a: list | None
+    fallback = iter([[i] for i in range(-128, 128)])
     rows: list[tuple[list, set[str], float]] = []
     while len(rows) < count and time.monotonic() < end:
         for attempt in range(32):
@@ -78,6 +82,14 @@ def search(probe, mode, seed, count, seconds=None):
             key = repr(a)
             if key not in seen:
                 break
+        if key in seen:
+            if m.kinds == ["int"] and len(seen) < 256:
+                a = next(v for v in fallback if repr(v) not in seen)
+                key = repr(a)
+            elif m.kinds != ["int"] and set(m.kinds) != {"bool"}:
+                continue
+        if a is None:
+            raise RuntimeError("missing candidate")
         seen.add(key)
         _, hits = probe(a)
         archive.add(a, hits)

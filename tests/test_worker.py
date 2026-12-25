@@ -1,5 +1,9 @@
-import os, threading, pytest
-from branchloom.worker import run, Stopped
+import os
+import threading
+
+import pytest
+
+from branchloom.worker import Stopped, run
 
 
 def test_private(monkeypatch):

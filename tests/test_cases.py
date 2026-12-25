@@ -1,7 +1,8 @@
-from branchloom.cases import CASES
-from branchloom.trace import Probe
-from branchloom.inputs import draw
 from random import Random
+
+from branchloom.cases import CASES
+from branchloom.inputs import draw
+from branchloom.trace import Probe
 
 
 def test_cases():

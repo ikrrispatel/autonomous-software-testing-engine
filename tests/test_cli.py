@@ -1,6 +1,10 @@
-import subprocess, sys, json
+import json
+import subprocess
+import sys
+
 import pytest
-from branchloom.worker import run, Stopped
+
+from branchloom.worker import Stopped, run
 
 
 def cli(*args, data=None):
@@ -9,6 +13,7 @@ def cli(*args, data=None):
         input=data,
         capture_output=True,
         text=True,
+        check=False,
     )
 
 

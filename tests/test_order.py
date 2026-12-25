@@ -1,5 +1,5 @@
-from branchloom.order import prioritize, reduce_suite, compare
 from branchloom.cases import CASES
+from branchloom.order import compare, prioritize, reduce_suite
 
 
 def test_order():

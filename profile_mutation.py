@@ -21,11 +21,11 @@ def measure():
         for i in range(10):
             assert batch() == expected
         times.append((time.perf_counter() - start) * 100)
-    return dict(
-        ms_per_pair=times,
-        median=statistics.median(times),
-        digest=hashlib.sha256(repr(expected).encode()).hexdigest(),
-    )
+    return {
+        "ms_per_pair": times,
+        "median": statistics.median(times),
+        "digest": hashlib.sha256(repr(expected).encode()).hexdigest(),
+    }
 
 
 if __name__ == "__main__":

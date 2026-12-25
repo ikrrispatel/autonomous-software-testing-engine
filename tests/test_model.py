@@ -1,4 +1,5 @@
 import pytest
+
 from branchloom.model import analyze
 
 

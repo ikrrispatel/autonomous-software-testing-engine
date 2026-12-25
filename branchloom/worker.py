@@ -1,6 +1,13 @@
 """One reviewed job in a fresh process. No customer-supplied scripts."""
 
-import json, os, resource, signal, subprocess, sys, tempfile, time
+import json
+import os
+import resource
+import signal
+import subprocess
+import sys
+import tempfile
+import time
 from pathlib import Path
 
 MAX = 8 * 1024 * 1024
@@ -75,13 +82,13 @@ def main():
     signal.setitimer(signal.ITIMER_REAL, 0.02, 0.02)
     req = json.load(sys.stdin)
     if req["op"] == "health":
-        result = dict(
-            cwd=os.getcwd(),
-            inherited="UNRELATED_SECRET" in os.environ,
-            files=resource.getrlimit(resource.RLIMIT_NOFILE)[0],
-            bytes=resource.getrlimit(resource.RLIMIT_FSIZE)[0],
-            cpu=resource.getrlimit(resource.RLIMIT_CPU)[0],
-        )
+        result = {
+            "cwd": os.getcwd(),
+            "inherited": "UNRELATED_SECRET" in os.environ,
+            "files": resource.getrlimit(resource.RLIMIT_NOFILE)[0],
+            "bytes": resource.getrlimit(resource.RLIMIT_FSIZE)[0],
+            "cpu": resource.getrlimit(resource.RLIMIT_CPU)[0],
+        }
     else:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         from branchloom.jobs import dispatch
@@ -94,4 +101,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)

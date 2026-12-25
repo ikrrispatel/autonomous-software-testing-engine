@@ -1,9 +1,11 @@
 import time
 from collections import Counter
-from .contract import check
-from .trace import Probe
-from .mutants import mutants
+
 from .cases import CASES
+from .contract import check
+from .inputs import valid
+from .mutants import mutants
+from .trace import Probe
 
 
 def classify(name, variant, suite, budget=0.25):
@@ -41,12 +43,13 @@ def score(statuses):
 
 
 def evaluate(name, suite):
+    suite = list(suite)
     p = Probe(CASES[name].source)
-    if any(check(name, p, x) for x in suite):
+    if not suite or any(not valid(p.model, x) or check(name, p, x) for x in suite):
         raise ValueError("baseline failed")
     results = {key: classify(name, v, suite) for key, v in mutants(CASES[name].source)}
-    return dict(
-        results=results,
-        counts=dict(Counter(results.values())),
-        score=score(results.values()),
-    )
+    return {
+        "results": results,
+        "counts": dict(Counter(results.values())),
+        "score": score(results.values()),
+    }

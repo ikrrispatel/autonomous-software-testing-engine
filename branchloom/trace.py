@@ -1,6 +1,8 @@
 """Only used with reviewed source from the fixture registry."""
 
 import ast
+from types import CodeType, FunctionType
+
 from .model import analyze
 
 
@@ -52,33 +54,46 @@ class Probe:
             branch(k, False)
 
         env: dict = {
-            "__builtins__": dict(
-                int=int,
-                list=list,
-                bool=bool,
-                str=str,
-                len=len,
-                abs=abs,
-                range=range,
-                ValueError=ValueError,
-                ZeroDivisionError=ZeroDivisionError,
-                sorted=sorted,
-                min=min,
-                max=max,
-                sum=sum,
-            ),
+            "__builtins__": {
+                "int": int,
+                "list": list,
+                "bool": bool,
+                "str": str,
+                "len": len,
+                "abs": abs,
+                "range": range,
+                "ValueError": ValueError,
+                "ZeroDivisionError": ZeroDivisionError,
+                "sorted": sorted,
+                "min": min,
+                "max": max,
+                "sum": sum,
+            },
             "_line": self.hits.add,
             "_branch": branch,
             "_items": items,
         }
         tree = Inject().visit(ast.parse(source))
-        exec(compile(ast.fix_missing_locations(tree), "<reviewed>", "exec"), env)
-        self.fn = env[self.model.name]
+        module = compile(ast.fix_missing_locations(tree), "<reviewed>", "exec")
+        (body,) = [
+            c
+            for c in module.co_consts
+            if isinstance(c, CodeType) and c.co_name == self.model.name
+        ]
+        self.fn = FunctionType(body, env)
+        env[self.model.name] = self.fn
 
     def __call__(self, args: list):
         self.hits.clear()
         try:
             v = self.fn(*args)
-        except Exception as e:
+        except (
+            ArithmeticError,
+            ValueError,
+            TypeError,
+            IndexError,
+            RecursionError,
+            AttributeError,
+        ) as e:
             v = {"exception": type(e).__name__}
         return v, self.hits.copy()

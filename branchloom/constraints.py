@@ -1,4 +1,8 @@
-import ast, itertools, operator, time
+import ast
+import itertools
+import operator
+import time
+
 from .model import Model
 
 OPS = {

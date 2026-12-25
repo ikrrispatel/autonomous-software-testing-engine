@@ -1,10 +1,13 @@
-import argparse, json, sys
-from xml.etree import ElementTree as ET
+import argparse
+import json
+import sys
 from dataclasses import asdict
-from .model import analyze
+from xml.etree import ElementTree as ET
+
 from .cases import CASES
+from .model import analyze
 from .search import MODES
-from .worker import run, Stopped
+from .worker import Stopped, run
 
 
 def main():
@@ -59,7 +62,13 @@ def main():
         print("from branchloom.worker import run")
         print("def test_revision():")
         for x in result["inputs"]:
-            req = dict(op="replay", name=a.name, args=x, seed=a.seed, mode=a.mode)
+            req = {
+                "op": "replay",
+                "name": a.name,
+                "args": x,
+                "seed": a.seed,
+                "mode": a.mode,
+            }
             print(f"    assert run({req!r})['signature'] is None")
     elif a.junit:
         root = ET.Element(

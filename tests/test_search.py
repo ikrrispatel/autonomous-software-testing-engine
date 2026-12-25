@@ -1,4 +1,4 @@
-from branchloom.search import search, MODES
+from branchloom.search import MODES, search
 from branchloom.trace import Probe
 
 
@@ -21,3 +21,8 @@ def test_novelty():
     a.add([2], {"L2"})
     a.add([3], {"B1"})
     assert [a.pick(), a.pick()] == [[1], [3]]
+
+
+def test_exhaustion():
+    p = Probe("def f(x:int): return x")
+    assert len({repr(a) for a, _, _ in search(p, "random", 0, 256)}) == 256

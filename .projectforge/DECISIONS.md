@@ -1,2 +1,4 @@
 # Decisions
 Use CPython 3.13 AST, finite interpretation of simple predicates, JSON, one worker per job. Only compiled-in reviewed source fixtures. CLI cannot run arbitrary files. No Docker daemon, no hostile code support, network sandbox, remote service, solver dependency or AI. Measure startup separately. Alternatives and reuse restrictions in references. Independent specification checks remain separate from generation.
+
+Before retaining trial results, fixed a review-confirmed exhausted iterator in mutation scoring, malformed argument validation and premature duplicate acceptance. Time-window runs allow repetition after finite unary integer exhaustion. A shutdown signal invalidated the partial run. Disarm the RSS timer before exit and regenerate both passes. Replace module execution with construction of a single reviewed function code object. Keep the conservative unary-only equivalent screen.

@@ -1,22 +1,32 @@
 """The public execution surface takes a registry key and data only."""
 
-from dataclasses import asdict
 import platform
+from dataclasses import asdict
+
 from .cases import CASES
-from .trace import Probe
 from .contract import check
 from .inputs import valid
-from .search import search
-from .score import evaluate
 from .order import compare
+from .score import evaluate
+from .search import search
 from .shrink import group, shrink
+from .trace import Probe
 
 
 def dispatch(q):
     op = q["op"]
-    if op == "benchmark":
+    if op in ("benchmark", "matrix", "external"):
         from .experiment import trial
 
+        if op == "matrix":
+            return [trial(q["name"], m, s, t) for m, s, t in q["tasks"]]
+        if op == "external":
+            from .inputs import valid as accepts
+
+            model = Probe(CASES[q["name"]].source).model
+            if not all(accepts(model, x) for x in q["suite"]):
+                raise ValueError("invalid suite")
+            return trial(q["name"], "hypothesis", q["seed"], False, q["suite"])
         return trial(q["name"], q["mode"], q["seed"], q["timed"])
     name = q["name"]
     c = CASES[name]
@@ -68,5 +78,5 @@ def dispatch(q):
     for i, (_, hits, t) in enumerate(rows):
         if hits - seen:
             seen.update(hits)
-            progress.append(dict(index=i, elapsed=t, features=sorted(seen)))
+            progress.append({"index": i, "elapsed": t, "features": sorted(seen)})
     return dict(info, tests=len(keys), failures=failures, control_progress=progress)

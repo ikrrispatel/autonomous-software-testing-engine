@@ -1,5 +1,6 @@
 from random import Random
-from branchloom.inputs import draw, boundaries, valid
+
+from branchloom.inputs import boundaries, draw, valid
 from branchloom.model import analyze
 
 
@@ -13,3 +14,9 @@ def test_inputs():
     assert [41, "", []] in b and all(valid(m, x) for x in b)
     assert not valid(m, [True, "", []]) and not valid(m, [2, "", [300]])
     assert any(x[0] and x[1] for x in b)
+
+
+def test_frame():
+    m = analyze("def f(x:str): return x")
+    for x in ("a", {"a": 1}, None):
+        assert not valid(m, x)

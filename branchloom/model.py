@@ -61,12 +61,14 @@ def analyze(source: str) -> Model:
     def visit(n, parents):
         if isinstance(n, (ast.If, ast.While, ast.For)):
             conditions.append(
-                dict(
-                    line=n.lineno,
-                    kind=type(n).__name__,
-                    predicate=ast.unparse(n.iter if isinstance(n, ast.For) else n.test),
-                    parents=parents,
-                )
+                {
+                    "line": n.lineno,
+                    "kind": type(n).__name__,
+                    "predicate": ast.unparse(
+                        n.iter if isinstance(n, ast.For) else n.test
+                    ),
+                    "parents": parents,
+                }
             )
             parents = parents + [n.lineno]
         for child in ast.iter_child_nodes(n):
