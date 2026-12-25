@@ -30,8 +30,8 @@ project's actual scope; do not create work to fill a contribution target.
 | M18 | Accessibility and browser validation | no | | No browser surface | | | not_applicable | |
 | M20 | CI and integration checks | yes | M16 | Frozen local test, lint, type and coverage commands | uv sync --locked --no-build && ruff format --check . && ruff check . && mypy branchloom && coverage run --branch --source=branchloom -m pytest -q && coverage report && python summarize.py | diff - reports/results.md passed and diff checked | `5ccd69010fb614cdc4b1798f6bbcb6bfda8586f3` | verified | validated |  |
 | M21 | Read-only review and remediation | yes | M20 | Record findings and repeat affected checks | ruff check . && mypy branchloom && python -m pytest -q && python summarize.py | cmp - reports/results.md passed and diff checked | `e8938395956ffcffc91ab088ab6ff8dc840c77ec` | verified | validated |  |
-| M19 | Technical documentation | yes | M21 | Reproduce commands and cross-check claims against raw results | python -m branchloom replay gate --args "[42]" | grep gate:spec && python summarize.py | cmp - reports/results.md && test -s docs/threat-model.md passed |  | validated |  |
-| M22 | Release candidate evidence | yes | M19 | Local readiness manifest and security evidence, mandatory human review pending | Local readiness manifest and security evidence, mandatory human review pending |  | planned |  |
+| M19 | Technical documentation | yes | M21 | Reproduce commands and cross-check claims against raw results | python -m branchloom replay gate --args "[42]" | grep gate:spec && python summarize.py | cmp - reports/results.md && test -s docs/threat-model.md passed and diff checked | `e4abda6850be7a6019bfbf05bab9d226affa991a` | verified |  | validated |  |
+| M22 | Release candidate evidence | yes | M19 | Local readiness manifest and security evidence, mandatory human review pending | python ../../scripts/validate_quality_manifest.py . --stage portfolio && python -m pytest -q && python summarize.py | cmp - reports/results.md passed |  | validated |  |
 
 ## Commit contract
 

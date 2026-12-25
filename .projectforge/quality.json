@@ -1,9 +1,163 @@
 {
-  "stage": "mvp",
-  "domain": "classify-before-implementation",
-  "complexity": "focused",
-  "acceptance_criteria": [],
-  "evidence": {},
+  "stage": "portfolio",
+  "domain": "software engineering / developer tools",
+  "complexity": "advanced",
+  "acceptance_criteria": [
+    {
+      "id": "reference_analysis",
+      "status": "pass",
+      "description": "15 pinned source and license comparisons",
+      "evidence": [
+        "references/REFERENCE_ANALYSIS.md"
+      ]
+    },
+    {
+      "id": "license_review",
+      "status": "pass",
+      "description": "Original fixtures and dev wheel terms reviewed",
+      "evidence": [
+        "references/LICENSE_REVIEW.md"
+      ]
+    },
+    {
+      "id": "dependencies",
+      "status": "pass",
+      "description": "Locked graph, no known advisories",
+      "evidence": [
+        "reports/dependencies.md"
+      ]
+    },
+    {
+      "id": "tests",
+      "status": "pass",
+      "description": "53 tests and measured line and branch coverage",
+      "evidence": [
+        "reports/coverage.txt"
+      ]
+    },
+    {
+      "id": "security",
+      "status": "pass",
+      "description": "Scope, resource controls and scan outcomes documented",
+      "evidence": [
+        "reports/readiness.md"
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "status": "pass",
+      "description": "1250 trials, paired budgets and per-target results",
+      "evidence": [
+        "reports/results.md"
+      ]
+    },
+    {
+      "id": "domain_validation",
+      "status": "pass",
+      "description": "Reproducible recorded witnesses, mutation and ordering comparisons",
+      "evidence": [
+        "reports/raw.json"
+      ]
+    },
+    {
+      "id": "review",
+      "status": "pass",
+      "description": "Two detached reviews and regression checks",
+      "evidence": [
+        "reports/review.md"
+      ]
+    },
+    {
+      "id": "documentation",
+      "status": "pass",
+      "description": "Local reproduction, architecture and threat model",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "id": "ci",
+      "status": "pass",
+      "description": "Configured workflow and locally exercised commands. Hosted run pending",
+      "evidence": [
+        ".github/workflows/test.yml"
+      ]
+    }
+  ],
+  "evidence": {
+    "reference_analysis": {
+      "status": "pass",
+      "result": "15 pinned source and license comparisons",
+      "evidence": [
+        "references/REFERENCE_ANALYSIS.md"
+      ]
+    },
+    "license_review": {
+      "status": "pass",
+      "result": "Original fixtures and dev wheel terms reviewed",
+      "evidence": [
+        "references/LICENSE_REVIEW.md"
+      ]
+    },
+    "dependencies": {
+      "status": "pass",
+      "result": "Locked graph, no known advisories",
+      "evidence": [
+        "reports/dependencies.md"
+      ]
+    },
+    "tests": {
+      "status": "pass",
+      "result": "53 tests and measured line and branch coverage",
+      "evidence": [
+        "reports/coverage.txt"
+      ]
+    },
+    "security": {
+      "status": "pass",
+      "result": "Scope, resource controls and scan outcomes documented",
+      "evidence": [
+        "reports/readiness.md"
+      ]
+    },
+    "benchmarks": {
+      "status": "pass",
+      "result": "1250 trials, paired budgets and per-target results",
+      "evidence": [
+        "reports/results.md"
+      ]
+    },
+    "domain_validation": {
+      "status": "pass",
+      "result": "Reproducible recorded witnesses, mutation and ordering comparisons",
+      "evidence": [
+        "reports/raw.json"
+      ]
+    },
+    "review": {
+      "status": "pass",
+      "result": "Two detached reviews and regression checks",
+      "evidence": [
+        "reports/review.md"
+      ]
+    },
+    "documentation": {
+      "status": "pass",
+      "result": "Local reproduction, architecture and threat model",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    "ci": {
+      "status": "pass",
+      "result": "Configured workflow and locally exercised commands. Hosted run pending",
+      "evidence": [
+        ".github/workflows/test.yml"
+      ]
+    }
+  },
   "critical_findings": [],
-  "publication_approval": {"status": "pending"}
+  "publication_approval": {
+    "status": "pending"
+  }
 }

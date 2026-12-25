@@ -94,3 +94,12 @@ Advanced SWE tooling on main. Human publication review required. Sequential mile
 - M19 -> in_progress; evidence=none; commit=pending
 - M19 -> implemented; evidence=none; commit=pending
 - M19 -> validated; evidence=python -m branchloom replay gate --args "[42]" | grep gate:spec && python summarize.py | cmp - reports/results.md && test -s docs/threat-model.md passed; commit=pending
+- M19 -> committed; evidence=none; commit=e4abda6850be7a6019bfbf05bab9d226affa991a
+- M19 -> verified; evidence=python -m branchloom replay gate --args "[42]" | grep gate:spec && python summarize.py | cmp - reports/results.md && test -s docs/threat-model.md passed and diff checked; commit=e4abda6850be7a6019bfbf05bab9d226affa991a
+- M22 -> in_progress; evidence=none; commit=pending
+
+## Candidate handoff
+Next action after technical validation is mandatory human review. No remote publication yet. Use the reviewed HEAD and the external receipt for release. Run the portfolio gate and publication gate with the matching stage. Publication remains gated by approval and a subsequent publication manifest. No parallel code integration. Two serial read-only reviews covered 5da5556 and 3ff628c. Graphify AST update and structural lookup verified.
+Local checks passed with uv sync --locked --no-build, ruff check ., ruff format --check ., mypy branchloom, coverage run --branch --source=branchloom -m pytest, coverage report, pip-audit on the complete uv export, trivy fs --scanners vuln,secret,misconfig, gitleaks git --log-opts=--all, semgrep scan --config semgrep.yml, and AgentShield. See reports/readiness.md.
+- M22 -> implemented; evidence=none; commit=pending
+- M22 -> validated; evidence=python ../../scripts/validate_quality_manifest.py . --stage portfolio && python -m pytest -q && python summarize.py | cmp - reports/results.md passed; commit=pending
