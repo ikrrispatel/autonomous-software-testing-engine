@@ -7,28 +7,31 @@ project's actual scope; do not create work to fill a contribution target.
 
 | ID | Milestone | Applicable | Dependencies | Applicability rationale | Validation command/evidence | Commit | Status | Commit rationale |
 |---|---|---|---|---|---|---|---|---|
-| M01 | Architecture and specification | yes | | | | | planned | |
-| M02 | Core data structures | no | M01 | | | | not_applicable | |
-| M03 | Domain models and invariants | no | M01 | | | | not_applicable | |
-| M04 | Algorithms and analytical methods | no | M02,M03 | | | | not_applicable | |
-| M05 | Core implementation | yes | M01 | | | | planned | |
-| M06 | Persistence and migrations | no | M01 | | | | not_applicable | |
-| M07 | API contracts and schemas | no | M01 | | | | not_applicable | |
-| M08 | External integrations | no | M01 | | | | not_applicable | |
-| M09 | Error handling and observability | yes | M05 | | | | planned | |
-| M10 | Security controls and threat remediation | yes | M05 | | | | planned | |
-| M11 | Unit testing | yes | M05 | | | | planned | |
-| M12 | Integration testing | no | M05 | | | | not_applicable | |
-| M13 | Property-based testing | no | M05 | | | | not_applicable | |
-| M14 | Failure recovery and idempotency | no | M05 | | | | not_applicable | |
-| M15 | Performance optimization | no | M05 | | | | not_applicable | |
-| M16 | Reproducible benchmarking | no | M05 | | | | not_applicable | |
-| M17 | Frontend functionality | no | M05 | | | | not_applicable | |
-| M18 | Accessibility and browser validation | no | M17 | | | | not_applicable | |
-| M19 | Documentation and architecture guide | yes | M01,M05 | | | | planned | |
-| M20 | CI/CD and release automation | yes | M05,M10,M11 | | | | planned | |
-| M21 | Independent review remediation | yes | M05,M10,M11,M20 | | | | planned | |
-| M22 | Release preparation and publication evidence | yes | M21 | | | | planned | |
+| M01 | Architecture, references and dependency preflight | yes |  | 15 pinned sources, audited locked graph and frozen experiment design | uv lock --check --offline && test "$(grep -c github.com references/REFERENCE_ANALYSIS.md)" = 15 passed |  | validated |  |
+| M02 | Static model and input domains | yes | M01 | pytest tests/test_model.py covers signatures, nested control flow, rejection | pytest tests/test_model.py covers signatures, nested control flow, rejection |  | planned |  |
+| M03 | Typed random and partition baselines | yes | M02 | pytest tests/test_inputs.py checks bounds, combinations and seeds | pytest tests/test_inputs.py checks bounds, combinations and seeds |  | planned |  |
+| M04 | Bounded predicate search | yes | M03 | pytest tests/test_constraints.py exercises sat, unsat, unknown and limits | pytest tests/test_constraints.py exercises sat, unsat, unknown and limits |  | planned |  |
+| M05 | Statement and branch instrumentation | yes | M04 | pytest tests/test_trace.py checks exact outcomes including loops | pytest tests/test_trace.py checks exact outcomes including loops |  | planned |  |
+| M06 | Persistence and migrations | no | | No database or schema migration | | | not_applicable | |
+| M07 | API contracts and schemas | no | | No network API, CLI schema exercised in integration | | | not_applicable | |
+| M08 | External integrations | no | | No external runtime service | | | not_applicable | |
+| M09 | Coverage feedback and scheduling | yes | M05 | pytest tests/test_search.py checks novelty, fair caps and duplicate avoidance | pytest tests/test_search.py checks novelty, fair caps and duplicate avoidance |  | planned |  |
+| M10 | Worker isolation and resource controls | yes | M09 | pytest tests/test_worker.py checks cancellation, timeout and limits | pytest tests/test_worker.py checks cancellation, timeout and limits |  | planned |  |
+| M11 | Controlled corpus and oracle tests | yes | M10 | pytest tests/test_cases.py checks independent specifications and negative controls | pytest tests/test_cases.py checks independent specifications and negative controls |  | planned |  |
+| M13 | Property and metamorphic contracts | yes | M11 | pytest tests/test_contract.py checks invariants and false positives | pytest tests/test_contract.py checks invariants and false positives |  | planned |  |
+| M14 | Failure grouping, replay and shrinking | yes | M13 | pytest tests/test_shrink.py proves predicate preservation and budget | pytest tests/test_shrink.py proves predicate preservation and budget |  | planned |  |
+| M23 | Single-site mutation operators | yes | M14 | pytest tests/test_mutants.py proves independent transformations | pytest tests/test_mutants.py proves independent transformations |  | planned |  |
+| M24 | Mutation evaluation | yes | M23 | pytest tests/test_score.py checks exclusive statuses and denominators | pytest tests/test_score.py checks exclusive statuses and denominators |  | planned |  |
+| M25 | Regression, prioritization and reduction | yes | M24 | pytest tests/test_order.py checks changed behavior, order and set preservation | pytest tests/test_order.py checks changed behavior, order and set preservation |  | planned |  |
+| M12 | CLI and integration | yes | M25 | pytest tests/test_cli.py exercises JSON, replay and CI failure output | pytest tests/test_cli.py exercises JSON, replay and CI failure output |  | planned |  |
+| M15 | Profile and optimize hot path | yes | M12 | Paired before and after on identical cases with behavior equality | Paired before and after on identical cases with behavior equality |  | planned |  |
+| M16 | Predefined comparative experiments | yes | M15 | Paired count and timed trials, mutation, prioritization and replay evidence | Paired count and timed trials, mutation, prioritization and replay evidence |  | planned |  |
+| M17 | Frontend functionality | no | | CLI and machine reports sufficient | | | not_applicable | |
+| M18 | Accessibility and browser validation | no | | No browser surface | | | not_applicable | |
+| M20 | CI and integration checks | yes | M16 | Frozen local test, lint, type and coverage commands | Frozen local test, lint, type and coverage commands |  | planned |  |
+| M21 | Read-only review and remediation | yes | M20 | Record findings and repeat affected checks | Record findings and repeat affected checks |  | planned |  |
+| M19 | Technical documentation | yes | M21 | Reproduce commands and cross-check claims against raw results | Reproduce commands and cross-check claims against raw results |  | planned |  |
+| M22 | Release candidate evidence | yes | M19 | Local readiness manifest and security evidence, mandatory human review pending | Local readiness manifest and security evidence, mandatory human review pending |  | planned |  |
 
 ## Commit contract
 

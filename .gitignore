@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.*_cache/
+.coverage*
+.hypothesis/
+graphify-out/
+*.egg-info/
+.env*

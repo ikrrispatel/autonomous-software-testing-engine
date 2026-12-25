@@ -1,3 +1,2 @@
-# Engineering decisions
-
-Record durable architectural decisions, alternatives considered, and evidence here.
+# Decisions
+Use CPython 3.13 AST, finite interpretation of simple predicates, JSON, one worker per job. Only compiled-in reviewed source fixtures. CLI cannot run arbitrary files. No Docker daemon, no hostile code support, network sandbox, remote service, solver dependency or AI. Measure startup separately. Alternatives and reuse restrictions in references. Independent specification checks remain separate from generation.

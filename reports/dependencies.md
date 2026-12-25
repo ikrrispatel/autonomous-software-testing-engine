@@ -1,0 +1,2 @@
+# Preflight · 2026-12-25
+Darwin arm64, 12 logical CPUs, 24 GiB RAM, 128 GiB disk available. Native CPython 3.13.18 with uv 0.13.15, Rust 1.100.1 available but no measured need. Docker socket absent. No paid provider. Local subprocess limits require verification. No untrusted package builds. uv lock, uv sync --frozen --no-build, pip-audit --no-deps --disable-pip against the complete pinned uv export and trivy fs --scanners vuln uv.lock found no known vulnerabilities. Recheck before release.
