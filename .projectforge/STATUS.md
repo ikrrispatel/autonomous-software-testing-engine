@@ -89,3 +89,8 @@ Advanced SWE tooling on main. Human publication review required. Sequential mile
 - M21 -> in_progress; evidence=none; commit=pending
 - M21 -> implemented; evidence=none; commit=pending
 - M21 -> validated; evidence=ruff check . && mypy branchloom && python -m pytest -q && python summarize.py | cmp - reports/results.md passed; commit=pending
+- M21 -> committed; evidence=none; commit=e8938395956ffcffc91ab088ab6ff8dc840c77ec
+- M21 -> verified; evidence=ruff check . && mypy branchloom && python -m pytest -q && python summarize.py | cmp - reports/results.md passed and diff checked; commit=e8938395956ffcffc91ab088ab6ff8dc840c77ec
+- M19 -> in_progress; evidence=none; commit=pending
+- M19 -> implemented; evidence=none; commit=pending
+- M19 -> validated; evidence=python -m branchloom replay gate --args "[42]" | grep gate:spec && python summarize.py | cmp - reports/results.md && test -s docs/threat-model.md passed; commit=pending
