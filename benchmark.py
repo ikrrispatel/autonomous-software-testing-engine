@@ -1,4 +1,4 @@
-"""Run two counterbalanced passes and an external generator comparison."""
+"""Run two shuffled passes and an external generator comparison."""
 
 import json
 import platform

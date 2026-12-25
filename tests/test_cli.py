@@ -46,3 +46,37 @@ def test_refusal():
     assert "int" in cli("analyze", "-", data="def f(x:int): return x").stdout
     with pytest.raises(Stopped):
         run({"op": "fuzz", "name": "oops"})
+
+
+@pytest.mark.parametrize(
+    "op,opts", [("benchmark", []), ("compare", []), ("replay", ["--args", "[42]"])]
+)
+def test_ci_status(monkeypatch, capsys, op, opts):
+    from branchloom.__main__ import main
+
+    monkeypatch.setattr(sys, "argv", ["branchloom", op, "gate", "--fail", *opts])
+    assert main() == 1
+    assert json.loads(capsys.readouterr().out)
+
+
+def test_emit(monkeypatch, capsys):
+    from branchloom.__main__ import main
+
+    for opts in [["generate", "gate", "--python"], ["fuzz", "gate", "--junit"]]:
+        monkeypatch.setattr(sys, "argv", ["branchloom", *opts])
+        assert main() == 0
+        assert capsys.readouterr().out
+
+
+def test_bad_request():
+    assert cli("replay", "field", "--args", '"a"').returncode == 2
+    assert cli("generate", "gate", "--timed").returncode == 2
+    assert cli("analyze", "-", data="x" * 16385).returncode == 2
+    assert (
+        cli("analyze", "-", data="def f(x:int): return " + "1+" * 6000 + "1").returncode
+        == 2
+    )
+
+
+def test_budget():
+    assert cli("benchmark", "gate", "--count", "8").returncode == 2

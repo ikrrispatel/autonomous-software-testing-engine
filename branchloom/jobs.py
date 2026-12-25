@@ -15,6 +15,10 @@ from .trace import Probe
 
 def dispatch(q):
     op = q["op"]
+    if op == "static":
+        from .model import analyze
+
+        return asdict(analyze(q["source"]))
     if op in ("benchmark", "matrix", "external"):
         from .experiment import trial
 

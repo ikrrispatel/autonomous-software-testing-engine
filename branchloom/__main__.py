@@ -1,11 +1,9 @@
 import argparse
 import json
 import sys
-from dataclasses import asdict
 from xml.etree import ElementTree as ET
 
 from .cases import CASES
-from .model import analyze
 from .search import MODES
 from .worker import Stopped, run
 
@@ -29,7 +27,7 @@ def main():
     p.add_argument("--mode", choices=MODES, default="combined")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument(
-        "--count", type=int, choices=range(1, 257), metavar="1..256", default=64
+        "--count", type=int, choices=range(1, 257), metavar="1..256", default=None
     )
     p.add_argument("--args", type=json.loads)
     p.add_argument("--fail", action="store_true", help="exit 1 on detected failures")
@@ -43,8 +41,18 @@ def main():
     )
     p.add_argument("--timed", action="store_true", help="resident benchmark window")
     a = p.parse_args()
+    if a.count is not None and a.op not in ("fuzz", "generate", "mutate", "compare"):
+        p.error("this operation has no configurable count")
+    if a.count is None:
+        a.count = 64
     if a.python and a.op != "generate" or a.junit and a.op != "fuzz":
         p.error("invalid format")
+    if a.timed and a.op != "benchmark":
+        p.error("--timed requires benchmark")
+    if a.fail and a.op not in ("benchmark", "fuzz", "compare", "minimize", "replay"):
+        p.error("--fail needs a diagnostic operation")
+    if a.op in ("minimize", "replay") and type(a.args) is not list:
+        p.error("--args requires a JSON array")
     try:
         if a.name == "-":
             if a.op != "analyze":
@@ -52,12 +60,17 @@ def main():
             source = sys.stdin.buffer.read(16385)
             if len(source) > 16384:
                 raise ValueError("source too long")
-            result = asdict(analyze(source.decode()))
+            result = run({"op": "static", "source": source.decode()})
         else:
             result = run(vars(a))
     except (Stopped, ValueError, SyntaxError, RecursionError) as e:
         p.error(str(e))
-    failed = bool(result.get("failures") or result.get("signature"))
+    failed = bool(
+        result.get("failures")
+        or result.get("signature")
+        or result.get("hit")
+        or "suspected" in result.get("changes", [])
+    )
     if a.python:
         print("from branchloom.worker import run")
         print("def test_revision():")

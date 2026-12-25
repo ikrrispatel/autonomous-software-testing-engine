@@ -29,12 +29,19 @@ def summary(d):
         round(med(d["cold"]) * 1000, 2),
         "ms. Resident timings exclude startup. Branch mean excludes divide (no tracked decision). A hit requires successful replay of original and reduced inputs. Rates aggregate tests over search time including tracing. First is median revision scoring time to first hit conditional on success, after suite generation.\n",
     )
+    print(
+        "Maximum shared matrix worker RSS",
+        round(max(r["rss_mib"] for r in rows if r["mode"] != "hypothesis"), 2),
+        "MiB. Hypothesis scoring worker maximum",
+        round(max(r["rss_mib"] for r in rows if r["mode"] == "hypothesis"), 2),
+        "MiB. Excludes the parent process.\n",
+    )
     for timed in (False, True):
         print("##", "10 ms search window" if timed else "64 examples")
         print(
-            "\n|Mode|Pass 1 / 50|Pass 2 / 50|Held out hits / trials|Unique / 10|Tests|Line %|Decision %|Tests/s|First µs|CPU %|Peak MiB|"
+            "\n|Mode|Pass 1 / 50|Pass 2 / 50|Held out hits / trials|Unique / 10|Tests|Line %|Decision %|Tests/s|First µs|CPU %|"
         )
-        print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+        print("|---" * 11 + "|")
         for mode in (*MODES, "hypothesis"):
             group = [r for r in rows if r["mode"] == mode and r["timed"] == timed]
             if not group:
@@ -63,7 +70,6 @@ def summary(d):
                 round(100 * sum(r["cpu"] for r in group) / t, 1)
                 if mode != "hypothesis"
                 else "—",
-                round(max(r["rss_mib"] for r in group), 2),
             ]
             print("|", "|".join(map(str, cells)), "|")
         print()
@@ -142,6 +148,16 @@ def summary(d):
             ),
             "|",
         )
+    print(
+        "\nRevision contract checks per second",
+        round(sum(r["tests"] for r in g) / sum(r["scoring"] for r in g)),
+        "including relation calls. Median search plus first scoring hit",
+        round(med([r["seconds"] + r["first"] for r in g]) * 1000, 4),
+        "ms.",
+    )
+    print(
+        "\nThe six survivors are likely equivalent by inspection. Only the three unary suspects were excluded by the predefined rule. See [review](review.md)."
+    )
     for k in ["seconds", "scoring"]:
         xs = sorted(r[k] * 1000 for r in g)
         print(
