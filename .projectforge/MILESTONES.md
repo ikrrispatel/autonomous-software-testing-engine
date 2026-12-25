@@ -25,7 +25,7 @@ project's actual scope; do not create work to fill a contribution target.
 | M25 | Regression, prioritization and reduction | yes | M24 | pytest tests/test_order.py checks changed behavior, order and set preservation | python -m pytest -q tests/test_order.py passed and diff checked | `5da55569669f18432c4a779386a55866036672af` | verified |  |
 | M12 | CLI and integration | yes | M25 | pytest tests/test_cli.py exercises JSON, replay and CI failure output | python -m pytest -q tests/test_cli.py passed and diff checked | `5e5e4ea42bfe5c8d644b35bacc672242d29b7f54` | verified |  |
 | M15 | Profile and optimize hot path | yes | M12 | Paired before and after on identical cases with behavior equality | python -m pytest -q tests/test_mutants.py tests/test_profile.py passed and diff checked | `98273faa87755f3ff1b67f2cdea7541de4dadb3f` | verified |  |
-| M16 | Predefined comparative experiments | yes | M15 | Paired count and timed trials, mutation, prioritization and replay evidence | python -m pytest -q && python summarize.py | cmp - reports/results.md passed |  | validated |  |
+| M16 | Predefined comparative experiments | yes | M15 | Paired count and timed trials, mutation, prioritization and replay evidence | python -m pytest -q && python summarize.py | cmp - reports/results.md passed and diff checked | `3ff628c8499e3d1af8a2dc90460151ec3382fd15` | verified | validated |  |
 | M17 | Frontend functionality | no | | CLI and machine reports sufficient | | | not_applicable | |
 | M18 | Accessibility and browser validation | no | | No browser surface | | | not_applicable | |
 | M20 | CI and integration checks | yes | M16 | Frozen local test, lint, type and coverage commands | Frozen local test, lint, type and coverage commands |  | planned |  |
