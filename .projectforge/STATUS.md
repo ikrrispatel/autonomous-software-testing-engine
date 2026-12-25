@@ -108,3 +108,6 @@ Local checks passed with uv sync --locked --no-build, ruff check ., ruff format 
 
 ## Local portfolio handoff
 All 20 applicable milestones verified through 120 original events. The first ledger check found shell pipelines rendered as extra Markdown columns. Encoded the separators using the original evidence and commit hashes without changing events. The strict project_quality_gate.sh --stage portfolio then passed with 53 tests and all configured scans. The same command with --stage publication passed technical checks and stopped on the portfolio-stage manifest and missing human approval record. Phase is owner review. Preserve this candidate, collect the implementation and results decision, then rerun the exact publication checks before creating a public remote.
+
+## Release v0.1.0
+Owner review approved b3cad44ed6233f005f149098c19d14b34e174990 for MIT publication on 2026-12-25. The release documentation records the exact approval and preserves the implementation, raw study and milestone history. The regenerated summary matched the reviewed report byte for byte. Verify the publication gate and hosted main and tag runs against this release.

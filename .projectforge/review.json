@@ -1,0 +1,12 @@
+{
+  "project": "Branchloom",
+  "reviewed_commit": "b3cad44ed6233f005f149098c19d14b34e174990",
+  "reviewed_by": "ikrrispatel",
+  "review_date": "2026-12-25",
+  "decision": "approved",
+  "scope": "Public GitHub publication under MIT following owner review of implementation, methodology, measured results, independent findings and limitations.",
+  "repository": "ikrrispatel/autonomous-software-testing-engine",
+  "release": "v0.1.0",
+  "conditions": "Preserve the reviewed implementation, benchmark evidence, limitations and history. Require strict publication checks.",
+  "evidence": ["reports/raw.json", "reports/results.md", "reports/review.md", "docs/architecture.md", "docs/threat-model.md"]
+}

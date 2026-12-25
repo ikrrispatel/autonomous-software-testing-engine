@@ -2,11 +2,16 @@
 
 Branchloom tests changes to small Python functions. It builds an input suite against a control program, freezes it, checks a revision against an independent specification, and reduces each failing example for replay. Everything runs locally. No model, network service or runtime dependency is required.
 
-**What got through?** With 64 inputs per program, boundary search and combined search each exposed all ten controlled defects. Uniform typed search found eight across five seeds. Giving every method 10 ms of resident search erased the difference. A suite reduced to preserve coverage still lost 18 of 100 detections. [See the measurements](reports/results.md) and [review caveats](reports/review.md).
+## What did the tests find?
+ With 64 inputs per program, boundary search and combined search each exposed all ten controlled defects. Uniform typed search found eight across five seeds. Giving every method 10 ms of resident search erased the difference. A suite reduced to preserve coverage still lost 18 of 100 detections. [See the measurements](reports/results.md) and [review caveats](reports/review.md).
+
+The [v0.1.0 study](reports/release.md) covers 1,250 trials on ten original Python programs with controlled defects and no historical bugs. At 64 examples, boundary generation matched combined detection at lower cost. Both succeeded in 50/50 campaigns per pass, compared with 33/50 for random and 43/50 in a separate Hypothesis comparison.
+
+Combined generation produced 230,316 traced examples/s. This measures search with control tracing and excludes revision scoring, process startup and reporting. Median search plus first detection was 0.248 ms. Prioritizing by coverage detected failures within five tests in 82/100 campaigns versus 52/100 in ordinary order. See the [methodology](docs/architecture.md) for denominators and limits.
 
 ## Reproduce a failure
 
-Use CPython 3.13 on macOS or Linux from the repository root. Measurements used Apple Silicon macOS. Hosted validation remains pending.
+Use CPython 3.13 on macOS or Linux from the repository root. Measurements used Apple Silicon macOS. [Check Branchloom on Linux](https://github.com/ikrrispatel/autonomous-software-testing-engine/actions/workflows/test.yml).
 
 ```sh
 uv sync --locked --no-build
